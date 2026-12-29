@@ -81,7 +81,7 @@ One difference should be noted. `supconrobs` keeps the ambient language K fixed,
 controllable events. The function of the same name in PiTCT replaces the ambient language by a smaller one in each
 iteration, and its result may be larger. This variant is obtained with the argument `update_ambient=True`.
 
-## Reproduce the paper
+## Reproduce numerical results in the paper
 
 The notebook [`notebooks/maxobs.ipynb`](notebooks/maxobs.ipynb) runs the examples and the case study, and
 compares every value with the paper. It takes less than a minute and can be run in the browser:
