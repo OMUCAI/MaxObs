@@ -1,6 +1,6 @@
 # MaxObs
 
-Maximally permissive **nonblocking** supervisors for partially observed discrete-event systems, without
+**Maximally permissive nonblocking** supervisors for partially observed discrete-event systems, without
 enumerating control decisions.
 
 This is the code for
