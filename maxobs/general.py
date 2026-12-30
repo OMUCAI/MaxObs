@@ -98,13 +98,13 @@ class Family:
             self.ambient[y] = [r for r in self.ambient[y] if r != R]
 
     def prune(self):
-        """Lines 2-5: delete ambient sets that are not viable until nothing changes."""
+        """Lines 2-3: delete ambient sets that are not viable as long as there are any."""
         u, changed = self.plant.uncontrollable, True
         while changed:
             self.rounds += 1
             changed = again = False
             again = True
-            while again:                               # line 3: D_F(R) and condition (i)
+            while again:                               # D_F(R) and condition (i)
                 again = False
                 for R in list(self.D):
                     for e in [e for e, y in self.after[R].items() if not self.ambient[y]]:
