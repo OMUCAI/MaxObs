@@ -50,8 +50,12 @@ events.
 | `maxconobs_closed(SUP, PLANT, SPEC, null_list)` | maximally permissive supervision for a prefix-closed specification; the result may be blocking | Algorithm 1 | `maxobs/closed.py` |
 | `supconrobs(SUP, PLANT, SPEC, null_list)` | supremal controllable and relatively observable sublanguage sup CO(K), for comparison | Section II-B | `maxobs/relative.py` |
 
-The specification language is K = L_m(PLANT) ∩ L_m(SPEC). As for `supcon` in PiTCT, an event that is not defined at a
-state of SPEC is forbidden there. The result SUP is the closed loop, with the least number of states; it has no states if
+The specification language is L_m(SPEC). The part of it that is physically possible is K = L_m(PLANT) ∩ L_m(SPEC), which
+is the language K in the paper; `maxconobs_closed` uses L(PLANT) ∩ L(SPEC) instead. An event that the plant can generate,
+but that is not defined at the corresponding state of the automaton representing K, is forbidden there. Hence events that
+SPEC should not restrict must be added to it as selfloops, as for `supcon` in PiTCT.
+
+The result SUP is the closed loop, with the least number of states; it has no states if
 there is no solution. `maxconobs` and `maxconobs_closed` also return the supervisor `V` itself, or `None`.
 
 The first step of `maxconobs` can also be called separately: `family(PLANT, SPEC, null_list)` returns the largest viable
