@@ -39,9 +39,9 @@ class Product:
 def product(plant, plant_marked, spec, spec_marked, null=(), found_order=False):
     """Product of the automata of plant and specification; null is the set of unobservable events.
 
-    An event that is not defined at a state of the specification is forbidden there.  The legal states are those that
-    the specification allows.  They are numbered in the order of the states of the specification, or, with
-    found_order, in the order in which they are found.
+    An event of the plant that is not defined at the corresponding state of the specification leads to ILLEGAL.  The
+    legal states are those that the specification allows.  They are numbered in the order of the states of the
+    specification, or, with found_order, in the order in which they are found.
     """
     if not plant or not spec:
         raise ValueError("the plant and the specification must have at least one state")

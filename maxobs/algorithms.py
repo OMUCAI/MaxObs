@@ -1,8 +1,9 @@
 """The main functions, in the style of PiTCT.
 
 plant_name and spec_name are automata made by create (or by PiTCT), null_list is the list of unobservable events, and
-the result is stored under new_name.  The specification language is K = L_m(plant) & L_m(spec); an event that is not
-defined at a state of the specification is forbidden there.  If there is no solution, the result has no states.
+the result is stored under new_name.  The specification language is L_m(spec), and K = L_m(plant) & L_m(spec) is the part
+of it that is physically possible.  An event that the plant can generate, but that is not defined at the corresponding
+state of the automaton representing K, is forbidden there.  If there is no solution, the result has no states.
 """
 from .automata import closure_states, controllable_states, minimize, product
 from .closed import shrink
@@ -44,7 +45,7 @@ def maxconobs(new_name, plant_name, spec_name, null_list, prefer=None):
 
 
 def maxconobs_closed(new_name, plant_name, spec_name, null_list, prefer=None):
-    """Closed case: maximally permissive supervision for the prefix-closed specification L(plant) & L(spec) (Algorithm 1).
+    """Closed case: maximally permissive supervision for the prefix-closed language K = L(plant) & L(spec) (Algorithm 1).
 
     Marker states are not taken into account, so the closed loop may be blocking.  Stores the closed loop and returns
     the supervisor V as in maxconobs, or None if there is no supervisor.
