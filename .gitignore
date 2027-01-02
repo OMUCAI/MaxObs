@@ -1,0 +1,9 @@
+__pycache__/
+des/
+.ipynb_checkpoints/
+*.DES
+*.egg-info/
+.pytest_cache/
+build/
+*.csv
+.DS_Store
